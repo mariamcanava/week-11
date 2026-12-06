@@ -1,0 +1,366 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700;800&family=Nunito:wght@700;800&display=swap");
+
+:root {
+  --cream: #fffaf0;
+  --red: #b92732;
+  --deep-red: #8f1722;
+  --green: #174d3b;
+  --gold: #f5c84b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: "Noto Sans Georgian", sans-serif;
+  color: var(--green);
+  background:
+    radial-gradient(
+      circle at 15% 18%,
+      rgba(255, 255, 255, 0.95) 0 2px,
+      transparent 3px
+    ),
+    radial-gradient(
+      circle at 82% 24%,
+      rgba(255, 255, 255, 0.75) 0 3px,
+      transparent 4px
+    ),
+    radial-gradient(
+      circle at 55% 78%,
+      rgba(255, 255, 255, 0.9) 0 2px,
+      transparent 3px
+    ),
+    linear-gradient(135deg, #fffaf2 0%, #eef7f1 52%, #f7ecd8 100%);
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+body::before {
+  background: var(--red);
+  left: -160px;
+  top: -120px;
+}
+body::after {
+  background: var(--green);
+  right: -170px;
+  bottom: -140px;
+}
+
+.game-shell {
+  width: min(1100px, calc(100% - 32px));
+  height: calc(100vh - 28px);
+  min-height: 580px;
+  margin: 14px auto;
+  display: grid;
+  grid-template-rows: 86px minmax(0, 1fr) 38px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand-snow {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: white;
+  background: var(--red);
+  font-size: 29px;
+  box-shadow: 0 7px 18px rgba(185, 39, 50, 0.18);
+}
+.brand p {
+  margin: 0 0 2px;
+  color: #8b7d67;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.brand h1 {
+  margin: 0;
+  font-family: "Nunito", "Noto Sans Georgian", sans-serif;
+  font-size: 25px;
+  line-height: 1;
+}
+
+.stats {
+  display: flex;
+  gap: 10px;
+}
+.stat {
+  min-width: 94px;
+  height: 58px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(23, 77, 59, 0.09);
+  border-radius: 15px;
+  box-shadow: 0 5px 18px rgba(80, 62, 35, 0.06);
+}
+.stat span {
+  font-size: 10px;
+  color: #948775;
+}
+.stat strong {
+  font-family: "Nunito", sans-serif;
+  font-size: 20px;
+  margin-top: 2px;
+}
+.hearts {
+  color: var(--red);
+  letter-spacing: 2px;
+}
+
+.game-card {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  border: 8px solid white;
+  border-radius: 26px;
+  background:
+    radial-gradient(
+      circle at 18% 12%,
+      rgba(255, 255, 255, 0.95) 0 4px,
+      transparent 5px
+    ),
+    radial-gradient(
+      circle at 72% 22%,
+      rgba(255, 255, 255, 0.8) 0 3px,
+      transparent 4px
+    ),
+    linear-gradient(180deg, #9fd3de 0%, #d9eef0 58%, #edf7f4 58%, #fff 100%);
+  box-shadow:
+    0 24px 55px rgba(40, 82, 69, 0.18),
+    inset 0 0 0 1px rgba(23, 77, 59, 0.05);
+}
+
+.game-card::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 29%;
+  background:
+    radial-gradient(
+      ellipse at 12% 95%,
+      rgba(255, 255, 255, 0.95) 0 12%,
+      transparent 13%
+    ),
+    radial-gradient(
+      ellipse at 88% 100%,
+      rgba(255, 255, 255, 0.95) 0 17%,
+      transparent 18%
+    ),
+    linear-gradient(180deg, rgba(248, 253, 252, 0.45), #fff);
+  pointer-events: none;
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.overlay {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(234, 247, 241, 0.62);
+  backdrop-filter: blur(5px);
+  transition: opacity 0.25s ease;
+}
+.overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.overlay-card {
+  width: min(390px, calc(100% - 36px));
+  text-align: center;
+  padding: 26px 38px 30px;
+  border: 1px solid rgba(23, 77, 59, 0.08);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 20px 50px rgba(23, 77, 59, 0.16);
+}
+.present-icon {
+  font-size: 58px;
+  filter: drop-shadow(0 8px 8px rgba(185, 39, 50, 0.12));
+}
+.eyebrow {
+  color: var(--red) !important;
+  font-size: 11px !important;
+  font-weight: 800;
+  margin: 8px 0 4px !important;
+}
+.overlay-card h2 {
+  margin: 0 0 8px;
+  font-family: "Nunito", "Noto Sans Georgian", sans-serif;
+  font-size: 32px;
+}
+.overlay-card p {
+  margin: 0 auto 18px;
+  color: #748078;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.primary-button {
+  height: 52px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 14px;
+  color: white;
+  background: var(--red);
+  box-shadow: 0 9px 20px rgba(185, 39, 50, 0.22);
+  font:
+    800 14px "Noto Sans Georgian",
+    sans-serif;
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    background 0.15s;
+}
+.primary-button span {
+  display: inline-block;
+  margin-inline-start: 10px;
+  font-size: 18px;
+}
+.primary-button:hover {
+  background: var(--deep-red);
+  transform: translateY(-2px);
+}
+.primary-button:active {
+  transform: translateY(0);
+}
+
+.controls {
+  position: absolute;
+  z-index: 4;
+  left: 18px;
+  right: 18px;
+  bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.control-button {
+  width: 58px;
+  height: 58px;
+  border: 1px solid rgba(23, 77, 59, 0.12);
+  border-radius: 50%;
+  color: var(--green);
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 7px 18px rgba(23, 77, 59, 0.12);
+  font-size: 24px;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: none;
+}
+.control-button:active {
+  background: white;
+  transform: scale(0.94);
+}
+
+footer {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  padding: 0 8px 3px;
+  color: #948875;
+  font-size: 11px;
+}
+.legend {
+  display: flex;
+  align-items: center;
+}
+.legend i {
+  width: 8px;
+  height: 8px;
+  margin-right: 5px;
+  border-radius: 50%;
+}
+.legend i.good {
+  background: #e3b82f;
+}
+.legend i.bad {
+  background: #28302f;
+}
+
+@media (max-width: 700px) {
+  body {
+    overflow: hidden;
+  }
+  .game-shell {
+    width: 100%;
+    height: 100vh;
+    min-height: 480px;
+    margin: 0;
+    grid-template-rows: 74px minmax(0, 1fr) 28px;
+  }
+  .topbar {
+    padding: 8px 12px 5px;
+  }
+  .brand-snow {
+    width: 43px;
+    height: 43px;
+    font-size: 24px;
+  }
+  .brand p {
+    display: none;
+  }
+  .brand h1 {
+    font-size: 18px;
+  }
+  .stats {
+    gap: 5px;
+  }
+  .stat {
+    min-width: 72px;
+    height: 52px;
+  }
+  .game-card {
+    border-width: 5px;
+    border-radius: 18px 18px 0 0;
+  }
+  footer {
+    display: none;
+  }
+  .overlay-card {
+    padding: 22px 20px 24px;
+  }
+  .overlay-card h2 {
+    font-size: 27px;
+  }
+}

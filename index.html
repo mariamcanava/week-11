@@ -1,13 +1,78 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>საჩუქრის Catch — საახალწლო თამაში</title>
     <link rel="stylesheet" href="style.css" />
-    <script scr="script.js" defer></script>
-</head>
-<body>
-    
-</body>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-snow">❄</span>
+          <div>
+            <p>საახალწლო კარნავალი</p>
+            <h1>საჩუქრის Catch</h1>
+          </div>
+        </div>
+
+        <div class="stats" aria-label="თამაშის სტატისტიკა">
+          <div class="stat"><span>ქულა</span><strong id="score">0</strong></div>
+          <div class="stat">
+            <span>სიცოცხლე</span><strong id="lives" class="hearts">♥♥♥</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="game-card" aria-label="თამაშის ეკრანი">
+        <canvas id="gameCanvas"></canvas>
+
+        <div id="startScreen" class="overlay">
+          <div class="overlay-card">
+            <div class="present-icon">🎁</div>
+            <p class="eyebrow">დაეხმარე თოვლის ბაბუას</p>
+            <h2>დაიჭირე სასწაული!</h2>
+            <p>
+              დაიჭირე საჩუქრები, დათვები, მანქანები, თოჯინები და ფიფქები —
+              გრინჩისგან დაიცავი შენი თოვლის ბაბუა.
+            </p>
+            <button id="startButton" class="primary-button">
+              თამაშის დაწყება <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="gameOver" class="overlay hidden">
+          <div class="overlay-card">
+            <div class="present-icon">⭐</div>
+            <p class="eyebrow">შენი შედეგია</p>
+            <h2 id="finalScore">0 ქულა</h2>
+            <p id="gameOverText">წარმატებული ნადავლი!</p>
+            <button id="restartButton" class="primary-button">
+              თავიდან დაწყება <span>↻</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="controls" aria-label="მართვა">
+          <button id="leftButton" class="control-button" aria-label="მარცხნივ">
+            ←
+          </button>
+          <button id="rightButton" class="control-button" aria-label="მარჯვნივ">
+            →
+          </button>
+        </div>
+      </section>
+
+      <footer>
+        <span>მართე ისრებით ან თითის სრიალებით</span>
+        <span class="legend"
+          ><i class="good"></i> საჩუქარი • დათვი • მანქანა • თოჯინა &nbsp;
+          <i class="bad"></i> გრინჩი</span
+        >
+      </footer>
+    </main>
+  </body>
 </html>
